@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Nhập Trang Phục</title>
+    <style>
+        :root { --primary: #2c3e50; --secondary: #3498db; --success: #27ae60; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 2px solid var(--primary); padding-bottom: 10px; color: var(--primary); }
+
+        /* Utility Classes */
+        .btn { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-blue { background: var(--secondary); color: white; }
+        .btn-green { background: var(--success); color: white; }
+        input, select { padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 250px; }
+
+        /* Table Styles */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        table th { background: #f8f9fa; }
+
+        /* Step Simulation (Hidden by default) */
+        .step { display: none; }
+        .active { display: block; }
+
+        .bill-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .print-only { border: 1px dashed #333; padding: 20px; }
+        /* Overlay làm mờ nền */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Hộp thoại chính */
+.dialog-box {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.dialog-btns {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <section id="staffhome" class="step active">
+        <h2>Nhân Viên: Toàn - Dashboard</h2>
+        <p>Chào mừng bạn quay lại hệ thống quản lý kho.</p>
+        <button class="btn btn-blue" onclick="showStep('searchsupplier')">Bắt đầu Nhập Trang Phục</button>
+    </section>
+
+    <section id="searchsupplier" class="step">
+        <h2>Tìm kiếm Nhà Cung Cấp (Supplier)</h2>
+        <div style="margin-bottom: 20px;">
+            <input type="text" placeholder="Nhập tên NCC...">
+            <button class="btn btn-blue">Tìm kiếm</button>
+            <button class="btn" style="background:#e67e22; color:white;">+ Thêm NCC mới</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên NCC</th>
+                    <th>Địa chỉ</th>
+                    <th>Số điện thoại</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>001</td>
+                    <td>Công ty May Mặc Việt</td>
+                    <td>Hà Nội</td>
+                    <td>0987654321</td>
+                    <td><button class="btn btn-green" onclick="showStep('importcostume')">Chọn</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="importcostume" class="step active">
+    <h2>Nhập Thông Tin Trang Phục</h2>
+    <div style="background: #ebf5fb; padding: 20px; border-radius: 8px; border: 1px solid #3498db; margin-bottom: 25px;">
+        <p><strong>Nhà cung cấp:</strong> Công ty May Mặc Việt</p>
+
+        <div style="margin-bottom: 15px;">
+            <label>1. Tìm trang phục:</label><br>
+            <input type="text" id="searchCostume" placeholder="Nhập tên trang phục (vd: Áo dài...)" style="width: 100%; margin-top: 5px;">
+        </div>
+
+        <div id="costumeResult" style="background: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+            <p style="margin-top: 0; color: #7f8c8d; font-size: 0.9em;">Kết quả khớp: <strong>Áo dài truyền thống - Đỏ (Size L)</strong></p>
+
+            <div style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+                <div>
+                    <label style="font-size: 0.85em;">Số lượng:</label><br>
+                    <input type="number" value="1" min="1" style="width: 80px;">
+                </div>
+                <div>
+                    <label style="font-size: 0.85em;">Đơn giá nhập (VND):</label><br>
+                    <input type="number" value="200000" style="width: 150px;">
+                </div>
+                <button class="btn btn-blue" style="height: 38px;">+ Thêm vào danh sách</button>
+            </div>
+        </div>
+    </div>
+
+    <h3>Danh sách trang phục dự kiến nhập</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tên Trang Phục</th>
+                <th>Thông tin (Màu/Size/Chất liệu)</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+                <th>Xóa</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Áo dài truyền thống</td>
+                <td>Đỏ | L | Lụa</td>
+                <td>10</td>
+                <td>200,000</td>
+                <td>2,000,000</td>
+                <td><button style="color: red; border: none; background: none; cursor: pointer;">✖</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="text-align: right; margin-top: 20px;">
+        <button class="btn" style="background: #95a5a6; color: white;" onclick="showStep('searchsupplier')">Quay lại</button>
+        <button class="btn btn-green" onclick="showStep('createform')">Xác nhận đơn hàng >> </button>
+    </div>
+</section>
+
+    <section id="createform" class="step">
+        <div class="print-only">
+            <center><h2>HÓA ĐƠN NHẬP HÀNG (BILL)</h2></center>
+            <div class="bill-header">
+                <div>
+                    <p><strong>Mã đơn:</strong> B2026-001</p>
+                    <p><strong>Ngày nhập:</strong> 26/04/2026</p>
+                </div>
+                <div style="text-align: right;">
+                    <p><strong>NCC:</strong> Công ty May Mặc Việt</p>
+
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Trang phục</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Áo dài truyền thống</td><td>10</td><td>200,000</td></tr>
+                </tbody>
+            </table>
+            <div style="text-align: right;">
+                <p>Thuế (Tax): 10%</p>
+                <h3>Tổng thanh toán: 2,200,000 VND</h3>
+            </div>
+            <div style="margin-top: 50px; display: flex; justify-content: space-around;">
+                <p>Chữ ký NCC<br><br><i>(Ký tên)</i></p>
+                <p>Nhân viên kho<br><br><i>(Ký tên)</i></p>
+            </div>
+        </div>
+        <div style="margin-top: 20px;">
+            <button class="btn btn-green" onclick="openSuccessDialog()">Hoàn tất và in hóa đơn</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Hàm giả lập chuyển trang đơn giản
+    function showStep(stepId) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById(stepId).classList.add('active');
+    }
+    function openConfirm() {
+    document.getElementById('confirmDialog').style.display = 'flex';
+}
+
+function openSuccessDialog() {
+    document.getElementById('successDialog').style.display = 'flex';
+}
+
+function closeAndHome() {
+    document.getElementById('successDialog').style.display = 'none';
+    showStep('staffhome'); // Quay về màn hình chính
+}
+</script>
+<div id="successDialog" class="overlay">
+    <div class="dialog-box">
+        <div style="font-size: 40px; margin-bottom: 10px;">✅</div>
+        <h3>Thông báo</h3>
+        <p id="dialogMessage">Lưu hệ thống thành công!</p>
+        <div class="dialog-btns">
+            <button class="btn btn-blue" style="width: 100px;" onclick="closeAndHome()">OK</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
